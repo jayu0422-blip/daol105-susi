@@ -477,83 +477,44 @@ bindGate();
 document.getElementById('g').addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
 </script>
 
-<style id="daol-legal-css">
-.daol-legal{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
- font-size:12px;line-height:1.85;color:#5b6572;background:#f4f6f8;border-top:1px solid #dfe4ea;
- padding:20px 18px;margin:0;text-align:left;word-break:keep-all}
-.daol-legal .in{max-width:760px;margin:0 auto}
-.daol-legal b{color:#2b323c;font-weight:700}
-.daol-legal .r{display:block;margin:1px 0}
-@media (prefers-color-scheme:dark){
- .daol-legal{background:#12171d;color:#98a3b0;border-top-color:#242b34}
- .daol-legal b{color:#e3e9ef}}
-:root[data-theme="dark"] .daol-legal{background:#12171d;color:#98a3b0;border-top-color:#242b34}
-:root[data-theme="dark"] .daol-legal b{color:#e3e9ef}
 
-/* ══ 내 등급은 어디쯤인가 (hs12에서 이식) ══ */
-.uni{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 15px 14px;margin-bottom:16px}
-.uni-h{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em;margin-bottom:26px}
-.uni-w{position:relative;margin-bottom:13px}
-.uni-bar{position:relative;display:flex;height:26px;border-radius:7px;overflow:hidden}
-.uni-bar i{position:relative;display:flex;align-items:center;justify-content:center;font-style:normal}
-.uni-bar i span{font-size:10px;font-weight:800;color:#fff;white-space:nowrap;letter-spacing:-.03em;
-  text-shadow:0 1px 2px rgba(0,0,0,.25)}
-.uni-bar .s1{flex:1;background:#059669}
-.uni-bar .s2{flex:1;background:#2563EB}
-.uni-bar .s3{flex:1;background:#D97706}
-.uni-bar .s4{flex:1;background:#EA580C}
-.uni-bar .s5{flex:1;background:#DC2626}
-.uni-bar .s6{flex:1;background:#9F1239}
-.uni-tk{position:relative;height:9px}
-.uni-tk u{position:absolute;top:0;transform:translateX(-50%);width:0;height:0;text-decoration:none;
-  border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:7px solid}
-.uni-w .me{position:absolute;top:-24px;transform:translateX(-50%);z-index:2;font-weight:800}
-.uni-w .me span{display:block;background:var(--ink);color:#fff;font-size:11px;padding:3px 7px;
-  border-radius:6px;white-space:nowrap;letter-spacing:-.02em}
-.uni-w .me:after{content:'';position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);
-  border:4px solid transparent;border-top-color:var(--ink)}
-.uni-ax{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;
-  color:var(--gray2);margin-top:2px;font-variant-numeric:tabular-nums}
-.uni-msg{font-size:12.5px;color:var(--gray);line-height:1.7;padding:9px 11px;background:var(--soft2);
-  border-radius:9px;margin-bottom:11px}
-.uni-msg b{color:var(--blue-strong);font-weight:800}
-.lg{display:flex;align-items:baseline;gap:8px;padding:6px 0;border-top:1px solid #F1F5F9}
-.lg em{width:8px;height:8px;border-radius:50%;flex:0 0 auto;align-self:center}
-.lg>b{font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;flex:0 0 auto}
-.lg span{font-size:12.5px;font-weight:700;color:var(--gray);line-height:1.5}
-.lg i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--gray2);margin-top:1px}
-.uni-n{font-size:11.5px;color:var(--gray2);line-height:1.75;margin-top:10px;padding-top:11px;
-  border-top:1px solid var(--line)}
-.uni-n b.h{display:block;font-size:12.5px;color:var(--ink);margin-bottom:5px}
-.uni-n u{display:block;list-style:none;text-decoration:none;margin:8px 0}
-.uni-n li{display:block;padding-left:12px;position:relative;margin-bottom:4px}
-.uni-n li:before{content:'·';position:absolute;left:3px;font-weight:800}
-.uni-n b.f{display:block;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);
-  color:var(--gray);font-weight:700;line-height:1.75}
-.uni-n b.f b{color:var(--blue);font-weight:800}
-.uni-n b{color:var(--gray);font-weight:800}
 
-/* ══ 시인성 보정 (2026-08-26 전 뷰포트 실측) ══
-   등급 막대의 흰 라벨이 초록·주황 위에서 대비 3.2~3.8 이라 눈부시게만 보이고 안 읽혔다.
-   막대 색을 한 단계 진하게 내려 4.5:1 을 넘기고, 10px 라벨을 11.5px 로 올린다. */
-.uni-bar .s1{background:#047857}
-.uni-bar .s3{background:#B45309}
-.uni-bar .s4{background:#C2410C}
-.uni-bar i span{font-size:11.5px}
-.uni-w .me span{font-size:11.5px}
-.uni-ax{font-size:11.5px}
-.lg i{font-size:11.5px}
-.uni-n b.f b{color:var(--blue-strong)}
-</style>
-<footer class="daol-legal" id="daol-legal-footer"><div class="in">
-<span class="r">학원 명칭 <b>다올105학원</b></span>
-<span class="r">등록번호 <b>제 하남 298호</b></span>
-<span class="r">교습과정 <b>진학상담·지도</b></span>
-<span class="r">교습비등 <b>진학상담·지도 490,000원 (1개월 · 총교습시간 2,107분)</b></span>
-<span class="r">경기도 하남시 미사강변대로226번안길 35 청담프라자 401~405호 · ☎ 031-794-8158</span>
-<span class="r" style="margin-top:8px">교습비등 게시표 및 반환기준표 전문은 원내에 게시되어 있습니다.
-교습비는 「학원의 설립·운영 및 과외교습에 관한 법률」 제15조에 따라 교육지원청에 등록된 금액입니다.</span>
-</div></footer>
 
+<!-- daol-legal:start v2026-11 (교육청 광고표시 공통 조각 · 원본 _scripts/legal_footer.py) -->
+<style id="daol-legal-css">.daol-legal{all:initial;display:block;box-sizing:border-box;font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+ font-size:12px;line-height:1.7;color:#4a5462;background:#f3f5f7;border-top:1px solid #dde2e8;padding:22px 16px 28px;
+ margin:0;text-align:left;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+.daol-legal *{box-sizing:border-box;font-family:inherit}
+.daol-legal .dl-in{max-width:880px;margin:0 auto}
+.daol-legal .dl-h{margin:0 0 12px;font-size:13px;font-weight:700;color:#1f2630}
+.daol-legal .dl-h span{display:inline-block;font-weight:400;font-size:11px;color:#6b7684;margin-left:6px}
+.daol-legal .dl-acad{margin:0 0 16px;padding:14px 14px 10px;background:#fff;border:1px solid #e1e6ec;border-radius:10px}
+.daol-legal .dl-kv{display:grid;grid-template-columns:72px 1fr;gap:3px 10px;margin:0 0 10px}
+.daol-legal .dl-kv dt{margin:0;color:#6b7684;font-weight:400}
+.daol-legal .dl-kv dd{margin:0;color:#1f2630}
+.daol-legal .dl-kv b{font-weight:700}
+.daol-legal table{width:100%;border-collapse:collapse;margin:0;font-size:12px}
+.daol-legal caption{caption-side:top;text-align:left;font-weight:700;color:#1f2630;padding:4px 0 6px}
+.daol-legal caption small{font-weight:400;color:#6b7684;font-size:11px}
+.daol-legal th,.daol-legal td{border-top:1px solid #e6eaef;padding:6px 4px;vertical-align:top;text-align:left}
+.daol-legal tbody th{width:88px;font-weight:700;color:#1f2630;white-space:nowrap}
+.daol-legal tbody th small{display:block;font-weight:400;color:#6b7684;font-size:11px}
+.daol-legal td span{display:inline-block;white-space:nowrap;margin:0 10px 2px 0;color:#1f2630}
+.daol-legal td span i{font-style:normal;color:#6b7684}
+.daol-legal .dl-note{margin:6px 0 0;color:#6b7684;font-size:11px}
+@media (max-width:480px){.daol-legal{padding:18px 12px 24px}.daol-legal .dl-kv{grid-template-columns:62px 1fr}
+ .daol-legal tbody th{width:70px;white-space:normal}.daol-legal td span{margin-right:8px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .daol-legal{background:#12171d;color:#a7b1bd;border-top-color:#252c35}
+ :root:not([data-theme="light"]) .daol-legal .dl-acad{background:#1a2028;border-color:#2a323c}
+ :root:not([data-theme="light"]) .daol-legal .dl-h,:root:not([data-theme="light"]) .daol-legal .dl-kv dd,:root:not([data-theme="light"]) .daol-legal caption,
+ :root:not([data-theme="light"]) .daol-legal tbody th,:root:not([data-theme="light"]) .daol-legal td span{color:#e6ebf0}
+ :root:not([data-theme="light"]) .daol-legal th,:root:not([data-theme="light"]) .daol-legal td{border-top-color:#2a323c}}
+:root[data-theme="dark"] .daol-legal{background:#12171d;color:#a7b1bd;border-top-color:#252c35}
+:root[data-theme="dark"] .daol-legal .dl-acad{background:#1a2028;border-color:#2a323c}
+:root[data-theme="dark"] .daol-legal .dl-h,:root[data-theme="dark"] .daol-legal .dl-kv dd,:root[data-theme="dark"] .daol-legal caption,
+:root[data-theme="dark"] .daol-legal tbody th,:root[data-theme="dark"] .daol-legal td span{color:#e6ebf0}
+:root[data-theme="dark"] .daol-legal th,:root[data-theme="dark"] .daol-legal td{border-top-color:#2a323c}</style>
+<footer class="daol-legal" id="daol-legal-footer" lang="ko"><div class="dl-in"><p class="dl-h">학원 광고 표시사항<span>「학원의 설립·운영 및 과외교습에 관한 법률」 제15조의2</span></p><div class="dl-acad"><dl class="dl-kv"><dt>학원명</dt><dd><b>다올105학원</b></dd><dt>등록번호</dt><dd>경기도광주하남교육지원청 등록 제하남298호</dd><dt>교습과정</dt><dd>보습(중등)·보습(고등)·진학상담·지도 <span style="color:inherit;opacity:.8">(중등 국어·영어·수학·과학 / 고등 국어·영어·수학·과학 / 진학지도)</span></dd><dt>주소·전화</dt><dd>경기도 하남시 미사강변대로226번안길 35 청담프라자 401~405호 · 031-699-8111</dd></dl><table><caption>교습비등 <small>(월 교습비 · 1개월 4주 기준 · 반별 정원 35명 · 기타경비 없음)</small></caption><thead><tr><th>교습과목</th><th>월 교습시간 · 월 교습비</th></tr></thead><tbody><tr><th>중등 국어<small>중1~중3</small></th><td><span><i>월 690분</i> 150,000원</span><span><i>월 920분</i> 200,000원</span><span><i>월 1,150분</i> 250,000원</span><span><i>월 1,380분</i> 300,000원</span></td></tr><tr><th>중등 영어<small>중1~중3</small></th><td><span><i>월 1,110분</i> 240,000원</span><span><i>월 1,295분</i> 280,000원</span><span><i>월 1,480분</i> 320,000원</span><span><i>월 1,665분</i> 360,000원</span><span><i>월 1,850분</i> 400,000원</span></td></tr><tr><th>중등 수학<small>중1~중3</small></th><td><span><i>월 1,230분</i> 270,000원</span><span><i>월 1,435분</i> 315,000원</span><span><i>월 1,640분</i> 360,000원</span><span><i>월 1,845분</i> 405,000원</span><span><i>월 2,050분</i> 450,000원</span></td></tr><tr><th>중등 과학<small>중1~중3</small></th><td><span><i>월 690분</i> 150,000원</span><span><i>월 920분</i> 200,000원</span><span><i>월 1,150분</i> 250,000원</span><span><i>월 1,380분</i> 300,000원</span></td></tr><tr><th>고1·2 국어<small>고1·고2</small></th><td><span><i>월 1,240분</i> 290,000원</span><span><i>월 1,550분</i> 362,500원</span><span><i>월 1,860분</i> 435,000원</span></td></tr><tr><th>고3 국어<small>고3</small></th><td><span><i>월 1,110분</i> 255,000원</span><span><i>월 1,480분</i> 340,000원</span><span><i>월 1,850분</i> 425,000원</span><span><i>월 2,205분</i> 510,000원</span></td></tr><tr><th>고1·2 영어<small>고1·고2</small></th><td><span><i>월 1,170분</i> 270,000원</span><span><i>월 1,560분</i> 360,000원</span><span><i>월 1,950분</i> 450,000원</span><span><i>월 2,340분</i> 540,000원</span></td></tr><tr><th>고3 영어<small>고3</small></th><td><span><i>월 1,230분</i> 285,000원</span><span><i>월 1,640분</i> 380,000원</span><span><i>월 2,050분</i> 475,000원</span><span><i>월 2,475분</i> 570,000원</span></td></tr><tr><th>고1·2 수학<small>고1·고2</small></th><td><span><i>월 1,290분</i> 300,000원</span><span><i>월 1,505분</i> 350,000원</span><span><i>월 1,720분</i> 400,000원</span><span><i>월 1,935분</i> 450,000원</span><span><i>월 2,150분</i> 500,000원</span><span><i>월 2,365분</i> 550,000원</span><span><i>월 2,580분</i> 600,000원</span></td></tr><tr><th>고3 수학<small>고3</small></th><td><span><i>월 1,560분</i> 360,000원</span><span><i>월 1,820분</i> 420,000원</span><span><i>월 2,080분</i> 480,000원</span><span><i>월 2,340분</i> 540,000원</span><span><i>월 2,600분</i> 600,000원</span><span><i>월 2,860분</i> 660,000원</span><span><i>월 3,120분</i> 720,000원</span></td></tr><tr><th>고등 과학<small>고1~고3</small></th><td><span><i>월 810분</i> 187,500원</span><span><i>월 1,080분</i> 250,000원</span><span><i>월 1,350분</i> 312,500원</span><span><i>월 1,620분</i> 375,000원</span></td></tr><tr><th>진학상담·지도<small>고3·진학</small></th><td><span><i>월 820분</i> 190,000원</span><span><i>월 1,040분</i> 240,000원</span><span><i>월 1,240분</i> 290,000원</span><span><i>월 1,480분</i> 340,000원</span><span><i>월 1,680분</i> 390,000원</span><span><i>월 1,920분</i> 440,000원</span><span><i>월 2,120분</i> 490,000원</span><span><i>월 2,320분</i> 540,000원</span><span><i>월 2,560분</i> 590,000원</span></td></tr></tbody></table></div><div class="dl-acad"><dl class="dl-kv"><dt>학원명</dt><dd><b>대치더올수학과학전문학원</b></dd><dt>등록번호</dt><dd>경기도광주하남교육지원청 등록 제하남102호</dd><dt>교습과정</dt><dd>보습(중등)·보습(고등) <span style="color:inherit;opacity:.8">(중등 국어·영어·수학·과학 / 고등 국어·영어·수학·과학)</span></dd><dt>주소·전화</dt><dd>경기도 하남시 미사강변대로226번길 54, 201호(디럭스프라자2) · 031-794-8158</dd></dl><table><caption>교습비등 <small>(월 교습비 · 1개월 4주 기준 · 반별 정원 30명 · 기타경비 없음)</small></caption><thead><tr><th>교습과목</th><th>월 교습시간 · 월 교습비</th></tr></thead><tbody><tr><th>중등 국어<small>중1~중3</small></th><td><span><i>월 690분</i> 150,000원</span><span><i>월 920분</i> 200,000원</span><span><i>월 1,150분</i> 250,000원</span><span><i>월 1,380분</i> 300,000원</span></td></tr><tr><th>중등 영어<small>중1~중3</small></th><td><span><i>월 1,110분</i> 240,000원</span><span><i>월 1,295분</i> 280,000원</span><span><i>월 1,480분</i> 320,000원</span><span><i>월 1,665분</i> 360,000원</span><span><i>월 1,850분</i> 400,000원</span></td></tr><tr><th>중등 수학<small>중1~중3</small></th><td><span><i>월 1,230분</i> 270,000원</span><span><i>월 1,435분</i> 315,000원</span><span><i>월 1,640분</i> 360,000원</span><span><i>월 1,845분</i> 405,000원</span><span><i>월 2,050분</i> 450,000원</span></td></tr><tr><th>중등 과학<small>중1~중3</small></th><td><span><i>월 690분</i> 150,000원</span><span><i>월 920분</i> 200,000원</span><span><i>월 1,150분</i> 250,000원</span><span><i>월 1,380분</i> 300,000원</span></td></tr><tr><th>고1·2 국어<small>고1·고2</small></th><td><span><i>월 1,240분</i> 290,000원</span><span><i>월 1,550분</i> 362,500원</span><span><i>월 1,860분</i> 435,000원</span></td></tr><tr><th>고3 국어<small>고3</small></th><td><span><i>월 1,110분</i> 255,000원</span><span><i>월 1,480분</i> 340,000원</span><span><i>월 1,850분</i> 425,000원</span><span><i>월 2,205분</i> 510,000원</span></td></tr><tr><th>고1·2 영어<small>고1·고2</small></th><td><span><i>월 1,170분</i> 270,000원</span><span><i>월 1,560분</i> 360,000원</span><span><i>월 1,950분</i> 450,000원</span><span><i>월 2,340분</i> 540,000원</span></td></tr><tr><th>고3 영어<small>고3</small></th><td><span><i>월 1,230분</i> 285,000원</span><span><i>월 1,640분</i> 380,000원</span><span><i>월 2,050분</i> 475,000원</span><span><i>월 2,475분</i> 570,000원</span></td></tr><tr><th>고1·2 수학<small>고1·고2</small></th><td><span><i>월 1,290분</i> 300,000원</span><span><i>월 1,505분</i> 350,000원</span><span><i>월 1,720분</i> 400,000원</span><span><i>월 1,935분</i> 450,000원</span><span><i>월 2,150분</i> 500,000원</span><span><i>월 2,365분</i> 550,000원</span><span><i>월 2,580분</i> 600,000원</span></td></tr><tr><th>고3 수학<small>고3</small></th><td><span><i>월 1,560분</i> 360,000원</span><span><i>월 1,820분</i> 420,000원</span><span><i>월 2,080분</i> 480,000원</span><span><i>월 2,340분</i> 540,000원</span><span><i>월 2,600분</i> 600,000원</span><span><i>월 2,860분</i> 660,000원</span><span><i>월 3,120분</i> 720,000원</span></td></tr><tr><th>고등 과학<small>고1~고3</small></th><td><span><i>월 810분</i> 187,500원</span><span><i>월 1,080분</i> 250,000원</span><span><i>월 1,350분</i> 312,500원</span><span><i>월 1,620분</i> 375,000원</span></td></tr></tbody></table></div><p class="dl-note">위 교습비는 경기도광주하남교육지원청에 등록된 금액이며, 이를 넘겨 받지 않습니다. 교습비 반환은 「학원법」 제18조 및 같은 법 시행령 [별표 4]에 따릅니다. 교습비등 게시표는 원내에도 게시되어 있습니다.</p></div></footer>
+<!-- daol-legal:end -->
 </body>
 </html>
