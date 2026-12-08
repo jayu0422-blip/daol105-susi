@@ -271,6 +271,10 @@ ok(HTML.includes('FORM.sending=false;FORM.sent=true;') && HTML.includes("var box
 ok(!HTML.includes('가려져 있습니다'), '접근 차단처럼 보이는 「가려져 있습니다」 표현 없음');
 ok(HTML.includes("[['고1','고1'],['고2','고2'],['고3·N수','고3']]"), '학년 옵션: 값 고3·N수 · 보이는 글 고3');
 
+/* 공개 페이지 문구 기준: 한자(CJK 통합 한자 · 호환 한자) 0자, AI 말투 「자리」 · 「합니다」 0건 */
+{ const han = (HTML.match(/[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g) || []).length, jr = (HTML.match(/자리/g) || []).length, hm = (HTML.match(/합니다/g) || []).length;
+  eq(han, 0, '한자 0자'); eq(jr, 0, '「자리」 0건'); eq(hm, 0, '「합니다」 0건');
+  console.log(`공개 문구: 한자 ${han}자 · 「자리」 ${jr}건 · 「합니다」 ${hm}건`); }
 console.log(`대조 조합 ${combos}개 · 통과 ${pass}건 / 실패 ${fail}건`);
 if (fail) { const grp = {}; allFails.forEach(m => { const k = m.split(/[ (]/)[0]; grp[k] = (grp[k] || 0) + 1; });
   Object.keys(grp).forEach(k => console.log(`  실패 묶음 ${k}: ${grp[k]}건`)); fails.forEach(m => console.log('  실패: ' + m)); process.exit(1); }
