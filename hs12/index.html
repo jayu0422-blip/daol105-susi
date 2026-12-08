@@ -1053,7 +1053,7 @@ function rowHtml(r,gaps){
   else if(e)c.push('컷 '+F2(e.cut));
   if(F){if(r[9]!=null)c.push('직전 '+F2(r[9]));if(r[10]!=null)c.push('3년전 '+F2(r[10]))}
   var hasMin=r[7]&&r[7]!=='-'&&r[7]!=='없음';
-  var warn=gaps[r[0]+'|'+r[4]]&&r[5]==='학생부종합';
+  var warn=gaps[r[0]+'|'+r[4]]&&r[5]==='학생부종합'&&!C.isSpecial(r);   /* 일반 전형으로 낸 비교라 자격 전형 행에는 붙이지 않는다 */
   var ch='<span class="chip cut">'+c.join(' / ')+'</span>';
   /* 최근 한 해만 컷이 크게 내려간 곳 — 그해 미달일 수 있어 3개년 가운데 값으로 판정했다 */
   if(e&&e.punk)ch+='<span class="chip warn">최근 컷 급변 · 판정은 '+F2(e.cut)+' 기준</span>';

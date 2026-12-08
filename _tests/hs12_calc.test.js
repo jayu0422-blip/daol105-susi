@@ -266,6 +266,7 @@ ok(/return card&&\(FORM\.sending\|\|FORM\.sent/.test(HTML) && HTML.includes('if(
 ok(!/(\$\('out'\)|\bout|\bo)\.innerHTML=(?!h\+actHtml)/.test(HTML.replace("o.innerHTML=html;", '')), '결과 칸 교체는 setOut 한 곳(최종 결과 그리기 빼고)');
 ok(HTML.includes("if(gs&&!FORM.sending&&!FORM.sent)gs.value=(g==='고3'?'고3·N수':g)"), '학년을 다시 고르면 열어 둔 신청 폼 학년도 맞춤');
 ok(HTML.includes("GM[r[0]+'|'+r[6]]"), '의약·보건 비교값은 같은 대학 · 같은 전형 이름');
+ok(HTML.includes("r[5]==='학생부종합'&&!C.isSpecial(r)"), '특목·자사 강세 칩은 자격 전형 행에 안 붙음');
 ok(HTML.includes('FORM.sending=false;FORM.sent=true;') && HTML.includes("var box2=$('gfBox'),ok2=$('gfOk')"), '접수 완료는 지금 화면의 폼에 표시');
 ok(!HTML.includes('가려져 있습니다'), '접근 차단처럼 보이는 「가려져 있습니다」 표현 없음');
 ok(HTML.includes("[['고1','고1'],['고2','고2'],['고3·N수','고3']]"), '학년 옵션: 값 고3·N수 · 보이는 글 고3');
