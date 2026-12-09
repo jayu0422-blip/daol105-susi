@@ -266,7 +266,21 @@ ok(/return card&&\(FORM\.sending\|\|FORM\.sent/.test(HTML) && HTML.includes('if(
 ok(!/(\$\('out'\)|\bout|\bo)\.innerHTML=(?!h\+actHtml)/.test(HTML.replace("o.innerHTML=html;", '')), '결과 칸 교체는 setOut 한 곳(최종 결과 그리기 빼고)');
 ok(HTML.includes("if(gs&&!FORM.sending&&!FORM.sent)gs.value=(g==='고3'?'고3·N수':g)"), '학년을 다시 고르면 열어 둔 신청 폼 학년도 맞춤');
 ok(HTML.includes("GM[r[0]+'|'+r[6]]"), '의약·보건 비교값은 같은 대학 · 같은 전형 이름');
-ok(HTML.includes("r[5]==='학생부종합'&&!C.isSpecial(r)"), '특목·자사 강세 칩은 자격 전형 행에 안 붙음');
+ok(HTML.includes("var warn=C.rowGap(r,gaps,GAPREF||{});"), '특목·자사 강세 칩은 행마다 판단(자격 전형 행 · 차이 작은 종합 행 제외)');
+/* 행마다 칩(Codex 12/8 후속 과제): 같은 학과 일반 종합 A 2.10 · B 2.90, 교과 3.00 → A 에만 칩 */
+{ const rows = [
+    ['가대', '', '', '', '가학과', '학생부교과', '교과', '-', 3.00, null, null],
+    ['가대', '', '', '', '가학과', '학생부종합', '종합A', '-', 2.10, null, null],
+    ['가대', '', '', '', '가학과', '학생부종합', '종합B', '-', 2.90, null, null],
+    ['가대', '', '', '', '가학과', '학생부종합', '농어촌학생', '-', 1.50, null, null]];
+  const K = C.gapKeys(rows), REF = C.gapRef(rows);
+  ok(C.rowGap(rows[1], K, REF), '차이 0.90 종합 A 에 칩');
+  ok(!C.rowGap(rows[2], K, REF), '차이 0.10 종합 B 에는 칩 없음');
+  ok(!C.rowGap(rows[3], K, REF), '자격 전형 행에는 칩 없음');
+  ok(!C.rowGap(rows[0], K, REF), '교과 행에는 칩 없음');
+  let n = 0; DATA.forEach(r => { if (C.rowGap(r, C.gapKeys(DATA), C.gapRef(DATA))) { n++; const e = C.effCut(r), g = C.gapRef(DATA)[r[0] + '|' + r[4]];
+    ok(r[5] === '학생부종합' && !C.isSpecial(r) && Math.round(g * 100) - Math.round(e.cut * 100) >= 80, '실제 자료 칩 행 조건 ' + r[0] + ' ' + r[4] + ' ' + r[6]); } });
+  ok(n > 0, '실제 자료에 칩 행이 있음(' + n + ')'); }
 ok(HTML.includes('FORM.sending=false;FORM.sent=true;') && HTML.includes("var box2=$('gfBox'),ok2=$('gfOk')"), '접수 완료는 지금 화면의 폼에 표시');
 ok(!HTML.includes('가려져 있습니다'), '접근 차단처럼 보이는 「가려져 있습니다」 표현 없음');
 ok(HTML.includes("[['고1','고1'],['고2','고2'],['고3·N수','고3']]"), '학년 옵션: 값 고3·N수 · 보이는 글 고3');

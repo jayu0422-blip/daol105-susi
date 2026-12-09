@@ -565,7 +565,7 @@ var DONE={'고1':[['고1-1','1학년 1학기']],
 var LEFT={'고1':[['고1-2','1학년 2학기',1],['고2-1','2학년 1학기',1],['고2-2','2학년 2학기',1],['고3-1','3학년 1학기',.5]],
           '고2':[['고2-2','2학년 2학기',1],['고3-1','3학년 1학기',.5]],
           '고3':[['고3-1','3학년 1학기',.5]]};
-var grade=null,mode='simple',scen='keep',DATA=null,GAP=null,GM=null;
+var grade=null,mode='simple',scen='keep',DATA=null,GAP=null,GAPREF=null,GM=null;
 /* 신청 폼 상태 — 결과를 다시 그리거나 조건이 바뀌어도 보내는 중 · 접수 완료 상태를 잃지 않게 */
 var FORM={sending:false,sent:false};
 function $(i){return document.getElementById(i)}
@@ -1043,7 +1043,7 @@ async function load(){
   DATA=d;GM=C.generalMedians(d);return DATA;
 }
 function buildGap(d){
-  if(!GAP)GAP=C.gapKeys(d);   /* 자격 전형 빼고 · 펑크 의심은 3개년 가운데 값으로(판정과 같은 컷) */
+  if(!GAP){GAP=C.gapKeys(d);GAPREF=C.gapRef(d);}   /* 자격 전형 빼고 · 펑크 의심은 3개년 가운데 값으로(판정과 같은 컷) */
   return GAP;
 }
 
@@ -1053,7 +1053,7 @@ function rowHtml(r,gaps){
   else if(e)c.push('컷 '+F2(e.cut));
   if(F){if(r[9]!=null)c.push('직전 '+F2(r[9]));if(r[10]!=null)c.push('3년전 '+F2(r[10]))}
   var hasMin=r[7]&&r[7]!=='-'&&r[7]!=='없음';
-  var warn=gaps[r[0]+'|'+r[4]]&&r[5]==='학생부종합'&&!C.isSpecial(r);   /* 일반 전형으로 낸 비교라 자격 전형 행에는 붙이지 않는다 */
+  var warn=C.rowGap(r,gaps,GAPREF||{});   /* 일반 전형으로 낸 비교라 자격 전형 행에는 붙이지 않는다 */
   var ch='<span class="chip cut">'+c.join(' / ')+'</span>';
   /* 최근 한 해만 컷이 크게 내려간 곳 — 그해 미달일 수 있어 3개년 가운데 값으로 판정했다 */
   if(e&&e.punk)ch+='<span class="chip warn">최근 컷 급변 · 판정은 '+F2(e.cut)+' 기준</span>';

@@ -242,8 +242,25 @@
     return out;
   }
 
+  /* 행마다 칩 판단(Codex 12/8 후속 과제): 학과 키 → 그 학과 일반 교과 컷(가장 낮은 값). 종합 행은 자기 컷과 이 값의 차이가 0.80 이상일 때만 칩 */
+  function gapRef(data) {
+    var out = {};
+    data.forEach(function (r) {
+      if (r[5] !== '학생부교과' || isSpecial(r)) return;
+      var e = effCut(r); if (!e) return;
+      var k = r[0] + '|' + r[4];
+      if (out[k] == null || h100(e.cut) < h100(out[k])) out[k] = e.cut;
+    });
+    return out;
+  }
+  function rowGap(r, keys, ref) {
+    if (r[5] !== '학생부종합' || isSpecial(r)) return false;
+    var k = r[0] + '|' + r[4], e = effCut(r);
+    return !!(keys[k] && e && ref[k] != null && h100(ref[k]) - h100(e.cut) >= 80);
+  }
+
   return {
-    gapKeys: gapKeys,
+    gapKeys: gapKeys, gapRef: gapRef, rowGap: rowGap,
     PCT: PCT, h100: h100, r2: r2, fmt: fmt, pctOf: pctOf, gradeAtPct: gradeAtPct, bandOf: bandOf,
     rankOf: rankOf, rankRange: rankRange, rankText: rankText, posOf: posOf, needUp: needUp,
     gradeTable: gradeTable, weightedAvg: weightedAvg, semMean: semMean, finalAvg: finalAvg, customAvg: customAvg,
