@@ -575,11 +575,14 @@ function rankText(g){return C.rankText(g,N)}
 function bottomTxt(){return '하위 약 '+(Math.round((100-PCT[39])*10)/10)+'%'}
 function topTxt(g){return C.h100(g)>=500?bottomTxt():'상위 '+(Math.round(C.pctOf(g)*10)/10)+'%'}
 function leftW(){return LEFT[grade].map(function(x){return x[2]})}
-/* 졸업 평균에 넣는 지난 학기 수 — 학기별 입력이면 실제로 채운 학기만 센다(빈 학기를 입력한 평균으로 채우지 않게, Codex 12/9 merge R2-1). 과목별 입력은 지난 학기 전부 */
+/* 졸업 평균에 넣는 지난 학기 수 — 실제로 채운 지난 학기만 센다(빈 학기를 입력한 평균으로 채우지 않게, Codex 12/9 merge R2-1).
+   학기별 탭: 값이 든 학기 칸(.trow) 수 · 과목별 탭: 평균이 나오는 학기 묶음(.tgrp) 수 · 고1 한 칸: 지난 학기 전부 */
 function doneN(){
-  var sems=$('inputArea').querySelectorAll('.tgrp[data-sem]');
-  if(!sems.length)return DONE[grade].length;
-  return [].filter.call(sems,function(el){return avgOf(el)!=null}).length||DONE[grade].length;
+  var a=$('inputArea'),sems=a.querySelectorAll('.tgrp[data-sem]'),rows=a.querySelectorAll('.trow input[type=number]');
+  var n=sems.length?[].filter.call(sems,function(el){return avgOf(el)!=null}).length
+    :rows.length?[].filter.call(rows,function(el){var v=parseFloat(el.value);return !isNaN(v)&&v>=1&&v<=5}).length
+    :DONE[grade].length;
+  return n||DONE[grade].length;
 }
 function fAvg(cur,rest){return C.finalAvg(cur,doneN(),leftW(),rest)}
 

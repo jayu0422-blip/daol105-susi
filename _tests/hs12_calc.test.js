@@ -266,7 +266,7 @@ ok(/return card&&\(FORM\.sending\|\|FORM\.sent/.test(HTML) && HTML.includes('if(
 ok(!/(\$\('out'\)|\bout|\bo)\.innerHTML=(?!h\+actHtml)/.test(HTML.replace("o.innerHTML=html;", '')), '결과 칸 교체는 setOut 한 곳(최종 결과 그리기 빼고)');
 ok(HTML.includes("if(gs&&!FORM.sending&&!FORM.sent)gs.value=(g==='고3'?'고3·N수':g)"), '학년을 다시 고르면 열어 둔 신청 폼 학년도 맞춤');
 ok(HTML.includes("GM[r[0]+'|'+r[6]]"), '의약·보건 비교값은 같은 대학 · 같은 전형 이름');
-ok(HTML.includes("function fAvg(cur,rest){return C.finalAvg(cur,doneN(),leftW(),rest)}") && HTML.includes("return C.customAvg(cur,doneN(),sems);") && HTML.includes("return [].filter.call(sems,function(el){return avgOf(el)!=null}).length||DONE[grade].length;"), '졸업 평균의 지난 학기 수는 채운 학기만(Codex 12/9 merge R2-1)');
+ok(HTML.includes("function fAvg(cur,rest){return C.finalAvg(cur,doneN(),leftW(),rest)}") && HTML.includes("return C.customAvg(cur,doneN(),sems);") && HTML.includes("rows=a.querySelectorAll('.trow input[type=number]')") && HTML.includes("return !isNaN(v)&&v>=1&&v<=5}).length") && HTML.includes("return n||DONE[grade].length;"), '졸업 평균의 지난 학기 수는 채운 학기만(Codex 12/9 merge R2-1)');
 /* 고2 · 지난 한 학기만 3.00, 남은 한 학기 1.00(무게 1) → 2.00(빈 지난 학기를 3.00 으로 채우면 2.50) */
 eq(Math.round(C.customAvg(3.00, 1, [{ avg: 1.00, w: 1 }]) * 100), 200, '부분 입력 같은 무게 평균 2.00');
 ok(HTML.includes("var warn=C.rowGap(r,gaps,GAPREF||{});"), '특목·자사 강세 칩은 행마다 판단(자격 전형 행 · 차이 작은 종합 행 제외)');
