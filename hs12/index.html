@@ -575,7 +575,13 @@ function rankText(g){return C.rankText(g,N)}
 function bottomTxt(){return '하위 약 '+(Math.round((100-PCT[39])*10)/10)+'%'}
 function topTxt(g){return C.h100(g)>=500?bottomTxt():'상위 '+(Math.round(C.pctOf(g)*10)/10)+'%'}
 function leftW(){return LEFT[grade].map(function(x){return x[2]})}
-function fAvg(cur,rest){return C.finalAvg(cur,DONE[grade].length,leftW(),rest)}
+/* 졸업 평균에 넣는 지난 학기 수 — 학기별 입력이면 실제로 채운 학기만 센다(빈 학기를 입력한 평균으로 채우지 않게, Codex 12/9 merge R2-1). 과목별 입력은 지난 학기 전부 */
+function doneN(){
+  var sems=$('inputArea').querySelectorAll('.tgrp[data-sem]');
+  if(!sems.length)return DONE[grade].length;
+  return [].filter.call(sems,function(el){return avgOf(el)!=null}).length||DONE[grade].length;
+}
+function fAvg(cur,rest){return C.finalAvg(cur,doneN(),leftW(),rest)}
 
 /* ── 진입 ── */
 var COPY={
@@ -852,7 +858,7 @@ function targetAvg(){
   /* 직접 입력: 학기마다 따로 학점 가중 평균 → 학기 무게로 합침. 빈 학기는 빼고 계산한다. */
   var sems=LEFT[grade].map(function(t){
     return {avg:avgOf($('cusArea').querySelector('.tgrp[data-sem="'+t[0]+'"]')),w:t[2]}});
-  return C.customAvg(cur,DONE[grade].length,sems);
+  return C.customAvg(cur,doneN(),sems);
 }
 
 /* 같은 대학 안에서도 의약 · 보건 · 간호 계열은 라인이 높다 — 지금 고른 조건의 실제 자료로 두 중앙값을 보여 준다 */
